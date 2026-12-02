@@ -1,5 +1,5 @@
 preset = "github.com/yukimemi/pj-presets:denops"
-applied_at = "2026-11-29T03:20:47.312753136Z"
+applied_at = "2026-12-02T03:27:27.261208231Z"
 
 [[templates]]
 source = "github.com/yukimemi/pj-base"
@@ -8,7 +8,7 @@ version = "0.18.0"
 
 [[templates]]
 source = "github.com/yukimemi/pj-denops"
-rev = "ce321844812c8f0fd9c2314a03d244a9c6a34985"
+rev = "445205967924e8f6ab7b362ca9d318ae6a387ec8"
 version = "0.1.0"
 
 [files.".agents/skills/renri/SKILL.md"]
@@ -33,7 +33,7 @@ content_hash = "0a0c9c6b744b1fe50665481a003c5b595922e2c811428b6cb35bfb8e79434c15
 once_applied = true
 
 [files.".github/workflows/ci.yml"]
-content_hash = "ac3f1b87bdcb59d30f20f2f4caa6e4671b8415285e8efe7603cbafd86ce0ef34"
+content_hash = "8b5e6f16515e8c3ff5f4f59d85fad6474033602cb584e845a77ed310b456ce0b"
 
 [files.".github/workflows/claude-review.yml"]
 content_hash = "4a8e47aabb3cdf2a59030d5194467022f0efb53bb1819d4495752020d10be773"
