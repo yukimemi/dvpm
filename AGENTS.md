@@ -70,6 +70,15 @@ noise to ignore.
   is given, which would open a PR nobody asked for. `--merge none`
   overrides it for that one invocation and leaves the branch for the
   operator to turn into a PR themselves.
+- **Use immediate dispatch for hand-invoked reviews.** Run
+  `magi review <branch> --merge none`, then promote its printed task
+  ID with `magi task immediate <id>` from another shell if it is
+  still queued. `magi review` itself files an urgent task rather
+  than accepting an `--immediate` flag. If it has already started,
+  leave it running. The owner authorizes immediate mode for these
+  reviews: do not wait for the ordinary or urgent concurrency slots.
+  Immediate dispatch neither interrupts existing workers nor bypasses
+  repository coordination, quota, resource, or merge-approval gates.
 - What the loop actually does: each reviewer gets its **own detached
   worktree pinned at the commit under review** (no reviewer can
   perturb the tree, and the fixer never races one); `verify.e2e` runs
