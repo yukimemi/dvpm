@@ -26,20 +26,20 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         id: vim-rhysd
         with:
-          version: "v9.2.1491"
+          version: "v9.2.1499"
 
       - uses: thinca/action-setup-vim@v3.0.3
         if: matrix.os != 'ubuntu-latest'
         id: vim-thinca
         with:
           vim_type: "Vim"
-          vim_version: "v9.2.1491"
+          vim_version: "v9.2.1499"
 
       - uses: rhysd/action-setup-vim@v1.6.1
         id: nvim
         with:
           neovim: true
-          version: "v0.12.7"
+          version: "v0.13.0"
 
       - uses: denoland/setup-deno@v2
 
