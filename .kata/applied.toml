@@ -8,7 +8,7 @@ version = "0.18.0"
 
 [[templates]]
 source = "github.com/yukimemi/pj-denops"
-rev = "733bfce0dc96e5198ca66aa49a252f358209b505"
+rev = "28a7d5ce0f95b79426a1e2c4affe0c169cb5e150"
 version = "0.1.0"
 
 [files.".agents/skills/renri/SKILL.md"]
