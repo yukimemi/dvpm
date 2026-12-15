@@ -1,14 +1,14 @@
 preset = "github.com/yukimemi/pj-presets:denops"
-applied_at = "2026-12-13T03:24:41.352709218Z"
+applied_at = "2026-12-15T03:24:55.26510174Z"
 
 [[templates]]
 source = "github.com/yukimemi/pj-base"
-rev = "2bfeb32ed9befa8f3c410ed29a3954ee286d19e8"
+rev = "97f88945d9c7c8efd0986e01acefc2f1c01b696f"
 version = "0.18.0"
 
 [[templates]]
 source = "github.com/yukimemi/pj-denops"
-rev = "28a7d5ce0f95b79426a1e2c4affe0c169cb5e150"
+rev = "714e07bd8653fdd54fffd866671ae123ae5757d7"
 version = "0.1.0"
 
 [files.".agents/skills/renri/SKILL.md"]
@@ -27,13 +27,13 @@ content_hash = "486c974de88903113ed99b4e643432b7050e88f1031276f5263e8da7b43fe11e
 content_hash = "6d380d1ecc2f882c2011429d548a6f3c774b74f0c757d884453e4667172acc2a"
 
 [files.".github/workflows/apm-bump.yml"]
-content_hash = "0a0c9c6b744b1fe50665481a003c5b595922e2c811428b6cb35bfb8e79434c15"
+content_hash = "6516f45e93710c8a3178c88560d6467a384a8afae73b2ae27e2664ae07af2410"
 
 [files.".github/workflows/automerge.yml"]
 once_applied = true
 
 [files.".github/workflows/ci.yml"]
-content_hash = "fa4e24e332c455d4c4608f3896a6dd29b3a4a3f2fa0f720c8cb4faa9e14e49aa"
+content_hash = "ff7dad939ec9ab32136525844a1b5e81a1c88900f3bd0ddd6e59f5cb187e3789"
 
 [files.".github/workflows/claude-review.yml"]
 content_hash = "4a8e47aabb3cdf2a59030d5194467022f0efb53bb1819d4495752020d10be773"
