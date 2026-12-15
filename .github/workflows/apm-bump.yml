@@ -102,11 +102,36 @@ jobs:
         # the lock. Targets match the local Makefile.toml task
         # (copilot/claude/gemini) so worktrees and CI agree on
         # which agent skill dirs get populated.
+        #
+        # Clear the previous deploy first. Since APM 0.38, `apm install`
+        # refuses to replace a committed deployed file unless it holds a
+        # local deployment receipt, and a fresh runner never has one:
+        # every consumer's weekly run died with "no trustworthy local
+        # deployment baseline" on `.claude/skills/renri/SKILL.md` from
+        # 2026-11-23 on. Removing exactly the paths the lock records as
+        # APM-deployed lets apm redeploy them from the dependency, so
+        # this keeps tracking the latest apm instead of pinning it.
+        # Hand edits inside those paths are dropped from the bump PR —
+        # they belong upstream in the dependency anyway.
+        #
+        # Plain awk (no yq/PyYAML) reads `deployed_files:` lists; the
+        # case guard skips empty, absolute and `..` paths.
         run: |
           set -euo pipefail
           if [ ! -f apm.yml ]; then
             echo "no apm.yml; nothing to refresh"
             exit 0
+          fi
+          if [ -f apm.lock.yaml ]; then
+            awk '
+              /^[[:space:]]*deployed_files:[[:space:]]*$/ { blk = 1; next }
+              blk && /^[[:space:]]*- / { sub(/^[[:space:]]*- /, ""); gsub(/"/, ""); print; next }
+              { blk = 0 }
+            ' apm.lock.yaml | while IFS= read -r p; do
+              case "$p" in ""|/*|*..*) continue ;; esac
+              echo "clearing $p"
+              rm -rf -- "$p"
+            done
           fi
           apm install --update -t copilot,claude,gemini
 
