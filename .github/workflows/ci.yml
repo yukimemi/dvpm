@@ -22,7 +22,7 @@ jobs:
       # on Linux runners here; thinca/action-setup-vim installs a prebuilt
       # Vim on macOS / Windows. Both expose the same `executable` output,
       # coalesced into DENOPS_TEST_VIM_EXECUTABLE below.
-      - uses: rhysd/action-setup-vim@v1.6.1
+      - uses: rhysd/action-setup-vim@v1.6.2
         if: matrix.os == 'ubuntu-latest'
         id: vim-rhysd
         with:
@@ -35,7 +35,7 @@ jobs:
           vim_type: "Vim"
           vim_version: "v9.2.1514"
 
-      - uses: rhysd/action-setup-vim@v1.6.1
+      - uses: rhysd/action-setup-vim@v1.6.2
         id: nvim
         with:
           neovim: true
