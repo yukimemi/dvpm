@@ -1,5 +1,5 @@
 preset = "github.com/yukimemi/pj-presets:denops"
-applied_at = "2026-12-15T03:24:55.26510174Z"
+applied_at = "2026-12-17T03:17:28.955860517Z"
 
 [[templates]]
 source = "github.com/yukimemi/pj-base"
@@ -33,7 +33,7 @@ content_hash = "6516f45e93710c8a3178c88560d6467a384a8afae73b2ae27e2664ae07af2410
 once_applied = true
 
 [files.".github/workflows/ci.yml"]
-content_hash = "ff7dad939ec9ab32136525844a1b5e81a1c88900f3bd0ddd6e59f5cb187e3789"
+content_hash = "986d42b02ece66865e1edf538dc8edf260aab131f4fb7f15b1a086cbe10329f3"
 
 [files.".github/workflows/claude-review.yml"]
 content_hash = "4a8e47aabb3cdf2a59030d5194467022f0efb53bb1819d4495752020d10be773"
