@@ -1,23 +1,44 @@
-lockfile_version: '1'
-generated_at: '2026-11-16T04:15:56.908173+00:00'
-apm_version: 0.35.1
+lockfile_version: '4'
+generated_at: '2026-12-21T04:14:06.275677+00:00'
+apm_version: 1.0.0
+manifest_targets: []
 dependencies:
 - repo_url: yukimemi/renri
   name: renri
   host: github.com
-  resolved_commit: aa40366eb228f5a682dc315409d4a406deaa5b81
+  resolved_commit: 16dbae8313639db80b4b5679f7f0e61b1780619a
   resolved_ref: main
   version: 0.1.17
   package_type: apm_package
   deployed_files:
   - .agents/skills/renri
+  - .agents/skills/renri/LICENSE
   - .agents/skills/renri/SKILL.md
   - .claude/skills/renri
+  - .claude/skills/renri/LICENSE
   - .claude/skills/renri/SKILL.md
   deployed_file_hashes:
+    .agents/skills/renri/LICENSE: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
     .agents/skills/renri/SKILL.md: sha256:b0ef8bb599b5dc116a39dc2d3712dd95c722974b91f109a26263052c8d1090d6
+    .claude/skills/renri/LICENSE: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
     .claude/skills/renri/SKILL.md: sha256:b0ef8bb599b5dc116a39dc2d3712dd95c722974b91f109a26263052c8d1090d6
-  content_hash: sha256:5155d089f653fd7eaa67d98c3c1eef65a176919f4ca7bf5c39ae26577166858e
+  content_hash: sha256:9c805f9913d3650b821e4db30eb17d0eeeae0b5ad635ba5194a051980423b729
+  carried_licenses:
+  - path: .agents/skills/renri/LICENSE
+    source: LICENSE
+    hash: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
+  - path: .apm/skills/renri/LICENSE
+    source: LICENSE
+    hash: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
+  - path: .claude/skills/renri/LICENSE
+    source: LICENSE
+    hash: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
+  - path: .gemini/skills/renri/LICENSE
+    source: LICENSE
+    hash: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
+  - path: .github/skills/renri/LICENSE
+    source: LICENSE
+    hash: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
 deployments:
 - kind: project-relative
   target: claude
@@ -28,6 +49,15 @@ deployments:
   - yukimemi/renri
   active_owner: yukimemi/renri
   content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/renri/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - yukimemi/renri
+  active_owner: yukimemi/renri
+  content_hash: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
 - kind: project-relative
   target: claude
   value: .claude/skills/renri/SKILL.md
@@ -46,6 +76,15 @@ deployments:
   - yukimemi/renri
   active_owner: yukimemi/renri
   content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/renri/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - yukimemi/renri
+  active_owner: yukimemi/renri
+  content_hash: sha256:4aabab7346a6be82e0e28558afe4fa02914415c65a90ff614ac58ef929d2ac72
 - kind: project-relative
   target: copilot
   value: .agents/skills/renri/SKILL.md
