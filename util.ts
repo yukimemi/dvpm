@@ -130,6 +130,20 @@ export function cmdOutToString(cmdout: Uint8Array | undefined): string[] {
 }
 
 /**
+ * Converts a path to the form used to compare it with 'runtimepath' entries.
+ *
+ * Neovim 0.13+ on Windows stores 'runtimepath' with "/" separators, while Vim, older Neovim and
+ * `@std/path` use "\". Compare paths through this function; do not use the result as a path.
+ *
+ * @param p - Path or 'runtimepath' entry.
+ * @param windows - Whether to treat "\" as a separator. Defaults to the current OS.
+ * @returns Path to compare.
+ */
+export function toRtpKey(p: string, windows: boolean = Deno.build.os === "windows"): string {
+  return windows ? p.replaceAll("\\", "/") : p;
+}
+
+/**
  * Converts a repository shorthand or URL to a full HTTPS URL.
  *
  * @param url - Repository shorthand (e.g., "owner/repo") or full URL.

@@ -15,7 +15,7 @@ import type { OpenOptions } from "@denops/std/buffer";
 import { Plugin } from "./plugin.ts";
 import { Semaphore } from "@core/asyncutil";
 import { batch } from "@denops/std/batch";
-import { cache, convertUrl, notify } from "./util.ts";
+import { cache, convertUrl, notify, toRtpKey } from "./util.ts";
 import { echo, execute } from "@denops/std/helper";
 import { logger } from "./logger.ts";
 import { sprintf } from "@std/fmt/printf";
@@ -1117,11 +1117,12 @@ export class Dvpm {
       const _batchRtpStart = performance.now();
       await Plugin.mutex.lock(async () => {
         const rtp = (await op.runtimepath.get(this.denops)).split(",");
-        const rtpSet = new Set(rtp);
+        const rtpSet = new Set(rtp.map((entry) => toRtpKey(entry)));
         for (const p of plugins) {
-          if (p.info.enabled && !rtpSet.has(p.info.dst)) {
+          const dstKey = toRtpKey(p.info.dst);
+          if (p.info.enabled && !rtpSet.has(dstKey)) {
             newlyAdded.add(p.info.dst);
-            rtpSet.add(p.info.dst);
+            rtpSet.add(dstKey);
             rtp.push(p.info.dst);
           }
         }

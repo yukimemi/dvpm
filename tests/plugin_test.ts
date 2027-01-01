@@ -214,6 +214,22 @@ test({
 
 test({
   mode: "all",
+  name: "Plugin addRuntimepath() adds the same plugin only once",
+  fn: async (denops) => {
+    // Warm up denops session before any logic to avoid nvim hang on Windows.
+    await denops.call("abs", 1);
+
+    const base = await Deno.makeTempDir();
+    const option = { base, profiles: [], logarg: [], clean: false };
+    const plugin = await Plugin.create(denops, { url: "owner/repo" }, option);
+
+    assertEquals(await plugin.addRuntimepath(), true);
+    assertEquals(await plugin.addRuntimepath(), false);
+  },
+});
+
+test({
+  mode: "all",
   name: "Plugin rev as async function receives resolved dst in info",
   fn: async (denops) => {
     // Warm up denops session before any logic to avoid nvim hang on Windows.

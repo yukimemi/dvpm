@@ -7,6 +7,7 @@
 import { assertEquals } from "@std/assert";
 import { test } from "@denops/test";
 import { Dvpm } from "../dvpm.ts";
+import { toRtpKey } from "../util.ts";
 
 test({
   mode: "all",
@@ -41,7 +42,7 @@ test({
       // Verify the plugin was loaded into runtimepath
       const rtp = await denops.eval("&runtimepath") as string;
       assertEquals(
-        rtp.includes(plugin.info.dst),
+        rtp.split(",").some((entry) => toRtpKey(entry) === toRtpKey(plugin.info.dst)),
         true,
         "Plugin destination should be in runtimepath after trigger",
       );
