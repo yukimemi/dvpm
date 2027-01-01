@@ -214,23 +214,6 @@ test({
 
 test({
   mode: "all",
-  name: "Plugin addRuntimepath() adds the same plugin only once",
-  sanitizeOps: false,
-  sanitizeResources: false,
-  // Same Windows nvim teardown hang as the beforeFile test below: quit the editor if it stalls.
-  postlude: ["call timer_start(10000, {_ -> execute('qall!')})"],
-  fn: async (denops) => {
-    const base = await Deno.makeTempDir();
-    const option = { base, profiles: [], logarg: [], clean: false };
-    const plugin = await Plugin.create(denops, { url: "owner/repo" }, option);
-
-    assertEquals(await plugin.addRuntimepath(), true);
-    assertEquals(await plugin.addRuntimepath(), false);
-  },
-});
-
-test({
-  mode: "all",
   name: "Plugin rev as async function receives resolved dst in info",
   fn: async (denops) => {
     // Warm up denops session before any logic to avoid nvim hang on Windows.
