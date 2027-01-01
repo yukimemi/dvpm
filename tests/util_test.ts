@@ -6,7 +6,7 @@
 
 import { assertEquals } from "@std/assert";
 
-import { convertUrl, parseUrl } from "../util.ts";
+import { convertUrl, parseUrl, toRtpKey } from "../util.ts";
 
 Deno.test({
   name: "convertUrl with repository path",
@@ -80,5 +80,13 @@ Deno.test({
       pathname: "/yukimemi/dvpm",
     };
     assertEquals(actual, expected);
+  },
+});
+
+Deno.test({
+  name: "toRtpKey ignores the separator on Windows only",
+  fn: () => {
+    assertEquals(toRtpKey("C:\\a\\b", true), toRtpKey("C:/a/b", true));
+    assertEquals(toRtpKey("/a\\b", false), "/a\\b");
   },
 });

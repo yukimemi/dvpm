@@ -19,6 +19,7 @@ import {
   executeFile,
   getExecuteStr,
   parseUrl,
+  toRtpKey,
 } from "./util.ts";
 import { batch } from "@denops/std/batch";
 import { echo, execute } from "@denops/std/helper";
@@ -250,8 +251,9 @@ export class Plugin {
       return added;
     }
     await Plugin.mutex.lock(async () => {
-      const rtp = (await op.runtimepath.get(this.denops)).split(",");
-      if (!rtp.includes(this.info.dst)) {
+      const rtp = await op.runtimepath.get(this.denops);
+      const dstKey = toRtpKey(this.info.dst);
+      if (!rtp.split(",").some((entry) => toRtpKey(entry) === dstKey)) {
         added = true;
         await op.runtimepath.set(this.denops, `${rtp},${this.info.dst}`);
       }
