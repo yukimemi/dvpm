@@ -1,9 +1,9 @@
 preset = "github.com/yukimemi/pj-presets:denops"
-applied_at = "2026-12-30T03:19:49.83466697Z"
+applied_at = "2027-01-02T03:18:59.929727847Z"
 
 [[templates]]
 source = "github.com/yukimemi/pj-base"
-rev = "4fc461379b7539f24276364805781838b92258a2"
+rev = "83310b970fba103bbfaed8553a745c173e7c7937"
 version = "0.18.0"
 
 [[templates]]
