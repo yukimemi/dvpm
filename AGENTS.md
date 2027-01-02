@@ -150,6 +150,49 @@ noise to ignore.
   reviewer to find, and the release pipeline downstream of merge
   (auto-tag → `release.yml`) is time-sensitive.
 
+### Waiting for magi
+
+A review can take an hour or more. Wait in the background instead of
+polling `magi show` / `magi task show`:
+
+- **`magi review` is its own wait.** Run it as a background job with no
+  deadline and carry on: it follows the review to the end, prints the
+  report and exits. Commit first; it reviews the branch, not
+  uncommitted edits.
+- **If that job dies or is cut off, do not start the review again.**
+  The review goes on without it. Wait for the task ID it printed, then
+  read the report with `magi show <run>`, using the `run` from the
+  output. Needs magi >= 0.289.0; on an older one, check
+  `magi task show <id>` every few minutes instead.
+
+  ```sh
+  magi task wait <id> --timeout 7200 --json
+  ```
+
+- **Use the same command after `magi task add --json`**, which returns
+  at once. It only reads, so it can be stopped and repeated freely.
+
+What `magi task wait` reports:
+
+- **Branch on `status`, not on the exit code.** Every reported status
+  exits 0, `timeout` included; an error means the task is unknown or
+  its record unreadable.
+  - `done`: finished, which is not a verdict. A review can end `done`
+    with findings still open, so read the report; for filed work, read
+    `pr_state` before calling it merged.
+  - `held`, `decision`, `blocked`: it needs somebody. Report it to the
+    owner; do not release the task or answer the decision for them.
+    Until they act, another wait returns the same status at once.
+  - `timeout`: the task goes on. Wait again; after repeated timeouts,
+    look at `magi task show <id>`.
+  - `outdated`: a newer magi rewrote the task. Wait again with that
+    version; the old binary only returns `outdated` again at once.
+  - `removed`: deleted while you waited.
+- **Always pass `--timeout`.** A few rare holds never end a wait
+  without one.
+- **Not from inside a magi run.** Its seats are refused, because the
+  wait would occupy the slot the awaited task needs.
+
 ### Worktree workflow
 
 > **Before your FIRST edit to any file, run `renri add` — NEVER edit the
